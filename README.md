@@ -1,9 +1,9 @@
-# Circuit Diagram  - VisuallyJs React
+# Circuit Diagram in Svelte
 
-An electronic circuit diagram, also known as a schematic diagram, is a graphical representation of an electrical circuit. It uses standardized symbols to represent components such as resistors, capacitors, transistors, and integrated circuits, and lines to represent the electrical connections between them.
+Place electrical symbols and connect their terminals.
 
-https://visuallyjs.com/demonstrations/circuit-diagram
+Run `npm install` and `npm run dev` in this directory. Open the address printed by Vite. Run `npm run build` for a production build and `npm run preview` to serve it locally.
 
-## Screenshot
+Drag a symbol onto a wire and inspect its terminals before exporting the circuit.
 
-![Circuit diagram editor screenshot](https://static.visuallyjs.com/img/app-card/circuit-diagram-2400.png)
+See the [implementation guide](ABOUT.md) for the data model, source files and extension points.

@@ -60,7 +60,7 @@ export const ELECTRONICS_COMPONENTS = (terminusSize = 6, showTerminuses = false)
                 template: `<svg preserveAspectRatio="none" overflow="visible" viewBox="0 0 ${width} ${height}" width="{{width}}" height="{{height}}">
                     <rect fill="transparent" x="0" y="0" width="${width}" height="${height}" stroke="none"/>
                     <g stroke-linecap="round">
-                    <path vector-effect="non-scaling-stroke" d="M 0 ${midY} L 30 ${midY} L 35 ${midY-15} L 45 ${midY+15} L 55 ${midY-15} L 65 ${midY+15} L 75 ${midY-15} L 85 ${midY+15} L 90 ${midY} L 120 ${midY}" fill="none" stroke="{{outline}}"/>                    
+                    <path vector-effect="non-scaling-stroke" d="M 0 ${midY} L 30 ${midY} L 35 ${midY-15} L 45 ${midY+15} L 55 ${midY-15} L 65 ${midY+15} L 75 ${midY-15} L 85 ${midY+15} L 90 ${midY} L 120 ${midY}" fill="none" stroke="{{outline}}"/>
                     ${defaultTerminuses()}
                     <text x="${midX}" y="${height}" font-size="9px" text-anchor="middle" dominant-baseline="auto" stroke="none" fill="#888888">{{resistance}}</text>
                     </g>
@@ -96,7 +96,7 @@ export const ELECTRONICS_COMPONENTS = (terminusSize = 6, showTerminuses = false)
                     { id: "tolerance", label: "Tolerance", type: "string", description: "" }
                 ],
                 template: `<svg preserveAspectRatio="none" overflow="visible" viewBox="0 0 ${width} ${height}" width="{{width}}" height="{{height}}">
-                    <rect fill="transparent" x="0" y="0" width="${width}" height="${height}" stroke="none"/>    
+                    <rect fill="transparent" x="0" y="0" width="${width}" height="${height}" stroke="none"/>
                     <g stroke-linecap="round">
                     <path vector-effect="non-scaling-stroke" d="M 0 ${midY} L 30 ${midY} C 30 ${midY-20} 45 ${midY-20} 45 ${midY} C 45 ${midY-20} 60 ${midY-20} 60 ${midY} C 60 ${midY-20} 75 ${midY-20} 75 ${midY} C 75 ${midY-20} 90 ${midY-20} 90 ${midY} L 120 ${midY}" fill="none" stroke="{{outline}}"/>
                     ${defaultTerminuses()}
@@ -122,7 +122,7 @@ export const ELECTRONICS_COMPONENTS = (terminusSize = 6, showTerminuses = false)
                     <circle cx="0" cy="${midY}" r="${terminusSize}" fill="${terminusFill}" data-vjs-target="true" data-vjs-source="true" data-vjs-port="p1" stroke="none" data-vjs-anchor="${CENTER_LEFT}"/>
                     <circle cx="${width}" cy="${midY}" r="${terminusSize}" fill="${terminusFill}" data-vjs-target="true" data-vjs-source="true" data-vjs-port="p2" stroke="none" data-vjs-anchor="${CENTER_TOP}"/>
                     <circle cx="${midX}" cy="10" r="${terminusSize}" fill="${terminusFill}" data-vjs-target="true" data-vjs-source="true" data-vjs-port="wiper" stroke="none" data-vjs-anchor="${CENTER_RIGHT}"/>
-                    
+
                     </g>
                 </svg>`
             },
@@ -249,7 +249,7 @@ export const ELECTRONICS_COMPONENTS = (terminusSize = 6, showTerminuses = false)
                     <circle cx="0" cy="${midY}" r="${terminusSize}" fill="${terminusFill}" data-vjs-target="true" data-vjs-source="true" data-vjs-port="base" stroke="none" data-vjs-anchor="${CENTER_LEFT}"/>
                     <circle cx="${width}" cy="${midY-25}" r="${terminusSize}" fill="${terminusFill}" data-vjs-target="true" data-vjs-source="true" data-vjs-port="collector" stroke="none" data-vjs-anchor="${CENTER_RIGHT}"/>
                     <circle cx="${width}" cy="${midY+25}" r="${terminusSize}" fill="${terminusFill}" data-vjs-target="true" data-vjs-source="true" data-vjs-port="emitter" stroke="none" data-vjs-anchor="${CENTER_RIGHT}"/>
-                    
+
                     </g>
                 </svg>`
             },
@@ -274,7 +274,7 @@ export const ELECTRONICS_COMPONENTS = (terminusSize = 6, showTerminuses = false)
                     <circle cx="0" cy="${midY}" r="${terminusSize}" fill="${terminusFill}" data-vjs-target="true" data-vjs-source="true" data-vjs-port="base" stroke="none" data-vjs-anchor="${CENTER_LEFT}"/>
                     <circle cx="${width}" cy="${midY-25}" r="${terminusSize}" fill="${terminusFill}" data-vjs-target="true" data-vjs-source="true" data-vjs-port="emitter" stroke="none" data-vjs-anchor="${CENTER_RIGHT}"/>
                     <circle cx="${width}" cy="${midY+25}" r="${terminusSize}" fill="${terminusFill}" data-vjs-target="true" data-vjs-source="true" data-vjs-port="collector" stroke="none" data-vjs-anchor="${CENTER_RIGHT}"/>
-                    
+
                     </g>
                 </svg>`
             },
@@ -294,7 +294,7 @@ export const ELECTRONICS_COMPONENTS = (terminusSize = 6, showTerminuses = false)
                     <circle vector-effect="non-scaling-stroke" cx="45" cy="${midY}" r="3" fill="none" stroke="{{outline}}"/>
                     <circle vector-effect="non-scaling-stroke" cx="75" cy="${midY}" r="3" fill="none" stroke="{{outline}}"/>
                     <path vector-effect="non-scaling-stroke" d="M 47 ${midY-2} L 73 ${midY-20}" fill="none" stroke="{{outline}}"/>
-                    ${defaultTerminuses()}                    
+                    ${defaultTerminuses()}
                     </g>
                 </svg>`
             },
@@ -400,7 +400,7 @@ export const ELECTRONICS_COMPONENTS = (terminusSize = 6, showTerminuses = false)
                     <rect fill="transparent" x="0" y="0" width="${width}" height="${height}" stroke="none"/>
                     <g stroke-linecap="round">
                     <path vector-effect="non-scaling-stroke" d="M ${midX} 0 L ${midX} 40 M ${midX-20} 40 L ${midX+20} 40 M ${midX-12} 50 L ${midX+12} 50 M ${midX-4} 60 L ${midX+4} 60" fill="none" stroke="{{outline}}"/>
-                    ${terminus(midX, 0, true, true, "junction", CENTER_TOP)}                   
+                    ${terminus(midX, 0, true, true, "junction", CENTER_TOP)}
                     </g>
                 </svg>`
             },

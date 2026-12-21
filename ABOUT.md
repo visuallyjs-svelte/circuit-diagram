@@ -1,33 +1,63 @@
-# Logic Gates Simulator Implementation
+---
+documentationVersion: 1
+visuallyjsVersion: 2
+ready: true
+---
 
-This document describes how the Logic Gates Simulator is implemented using `@visuallyjs/browser-ui-react` and `@visuallyjs/browser-ui`.
+# Circuit Diagram in Svelte
 
-## Components
+Design electronic circuit diagrams with a drag-and-drop component library, editable component properties, component rotation, automatic terminal connections, orthogonal wire routing, wire crossings and junctions, and SVG/PNG/JPG export.
 
-The application uses the following core components from `@visuallyjs/browser-ui-react`:
+## Architecture
 
-- **`DiagramProvider`**: Wraps the application to provide context and manage the state of the logic circuit.
-- **`DiagramPaletteComponent`**: Displays a palette of logic gates (AND, OR, NOT, etc.) that can be dragged onto the canvas. It is configured to show labels.
-- **`DiagramComponent`**: The main simulation area where the logic gates are rendered and connected.
+The drawing combines an electronics symbol catalogue with a diagram profile. [electronics-components.ts](src/electronics-components.ts) defines the symbols. [diagram-options.ts](src/diagram-options.ts) supplies the grid, edge routing and interaction rules.
 
-## Configuration Options
+App passes the surface options and model options separately. [Inspector](src/Inspector.svelte) binds the current selection and passes the selected node to `ShapePropertiesInspector`.
 
-### Diagram Options
-The `DiagramComponent` is configured with a `diagramOptions` object:
+## Project structure
 
-- **`shapes`**: Includes `LOGIC_GATE_SHAPES`, which defines the visual representation and behavior of various logic gates.
-- **`edges`**:
-    - `connector`: `Orthogonal` - uses right-angle routing for connections between gates.
-    - `anchors`: `["Right", "ContinuousLeft"]` - defines where connections can start (Right side) and end (Left side).
-    - `deleteButton`: `hover` - shows a delete button when hovering over an edge.
-    - `allowUnattached`: `false` - prevents edges from existing without being connected to gates.
-- **`mediator`**:
-    - `canLink`: A rule that ensures an output can only be connected if it doesn't already have an outgoing edge (though this is further refined in `modelOptions`).
+- [App](src/App.svelte) composes the views and binds their inputs.
+- [diagram-options.ts](src/diagram-options.ts) — The default export configures orthogonal wires, the grid and the diagram profile.
+- [Global styles](src/index.css) provide the entry point for the layout and theme.
 
-### Model Options
-The `modelOptions` object defines the connection rules:
-- **`beforeConnect`**: Enforces logic gate constraints. It prevents an output from having more than one connection (in this specific implementation) and checks the `LOGIC_GATE_INPUT_RULES` to ensure gates don't exceed their maximum number of allowed inputs.
+## Initialisation
 
-## CSS Integration
-- **VisuallyJS Core**: The core styles are included in `src/index.css` via `@import "@visuallyjs/browser-ui/css/visuallyjs.css";`.
-- **App Styles**: Custom styles for the logic gates layout are imported from `logic-gates.css`.
+[main.js](src/main.js) imports the stylesheet and mounts `App` on the `root` element in [index.html](index.html). [Vite](vite.config.js) compiles Svelte components with the Svelte plugin. App receives `/dataset.json` as its URL. Serve the [sample](public/dataset.json) at the site root.
+
+## Data model
+
+The [sample dataset](public/dataset.json) includes these fields on its first node.
+
+```json
+{
+  "x": 490,
+  "y": 410,
+  "type": "battery",
+  "fill": "#FFFFFF",
+  "outline": "#000000"
+}
+```
+
+The battery type selects a symbol definition. Position and styling belong to the instance. Changing a palette thumbnail size has no effect on a battery already saved in the dataset.
+
+## Rendering
+
+`InspectorComponent` exposes the selected object through `bind:current`. The inspector renders the matching controls and VisuallyJS commits changes to fields marked `vjs-att`.
+
+The shape palette enables automatic connections and drops on edges. The inspector and export controls sit beside the surface.
+
+## User interactions
+
+Select a component to inspect its shape properties. Compare a free component with a junction. The profile’s `canRotate` callback excludes junctions and members of groups. Wires must remain attached and use orthogonal routing.
+
+## Custom functionality
+
+The diagram profile enables line crossings. The renderer needs the geometry of actual SVG paths to draw them. Inspect two intersecting wires in a browser when changing the connector options.
+
+## Extending the application
+
+Change the grid spacing in [diagram-options.ts](src/diagram-options.ts) from ten to twenty in both directions. Reload and compare the grid with the saved battery coordinates. The symbol catalogue should remain unchanged.
+
+## Related documentation
+
+See [Building a rich content app](https://visuallyjs.com/docs/apps/building-an-app?lib=svelte) for component setup and [Adding interactivity](https://visuallyjs.com/docs/apps/adding-interactivity?lib=svelte) for event handling.
