@@ -8,6 +8,8 @@ ready: true
 
 Design electronic circuit diagrams with a drag-and-drop component library, editable component properties, component rotation, automatic terminal connections, orthogonal wire routing, wire crossings and junctions, and SVG/PNG/JPG export.
 
+> **For coding agents.** This guide explains how the starter works and where to make changes. If you already have it running, jump to [Architecture](#architecture).
+
 ## Architecture
 
 The drawing combines an electronics symbol catalogue with a diagram profile. [electronics-components.ts](src/electronics-components.ts) defines the symbols. [diagram-options.ts](src/diagram-options.ts) supplies the grid, edge routing and interaction rules.
